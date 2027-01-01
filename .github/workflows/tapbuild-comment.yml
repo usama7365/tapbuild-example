@@ -8,9 +8,12 @@ on:
 permissions:
   actions: read
   pull-requests: write
+concurrency:
+  group: tapbuild-comment-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch }}
 jobs:
   comment:
     if: github.event.workflow_run.event == 'pull_request'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: usama7365/tapbuild/comment@v1
