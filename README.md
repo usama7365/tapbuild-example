@@ -1,56 +1,35 @@
-# Welcome to your Expo app 👋
+# TapBuild example
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+An Expo app that uses [TapBuild](https://github.com/usama7365/tapbuild). Each pull request gets a comment with a link that
+installs that version on an Android phone.
 
-## Get started
+![The comment on a pull request](https://raw.githubusercontent.com/usama7365/tapbuild/main/docs/comment.png)
 
-1. Install dependencies
+## See it
 
-   ```bash
-   npm install
-   ```
+| Pull request | What it shows |
+| --- | --- |
+| [#1](https://github.com/usama7365/tapbuild-example/pull/1) | A build that works: install link, QR code, app size |
+| [#2](https://github.com/usama7365/tapbuild-example/pull/2) | A build that fails: the comment says why |
 
-2. Start the app
+Both stay open on purpose. An install link works for 7 days after its build.
 
-   ```bash
-   npx expo start
-   ```
+## How it was set up
 
-In the output, you'll find options to open the app in a
+The app is the one that `npx create-expo-app` makes. Then one command added two files to
+[.github/workflows](.github/workflows):
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+npx tapbuild init
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Run the app
 
-### Other setup steps
+```
+npm install
+npx expo start
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## License
 
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+MIT
