@@ -28,6 +28,11 @@ function getDevMenuHint() {
   );
 }
 
+function getGreeting(hour: number) {
+  if (hour < 12) return 'Good morning';
+  return hour < 18 ? 'Good afternoon' : 'Good evening';
+}
+
 export default function HomeScreen() {
   return (
     <ThemedView style={styles.container}>
@@ -35,7 +40,7 @@ export default function HomeScreen() {
         <ThemedView style={styles.heroSection}>
           <AnimatedIcon />
           <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
+            {getGreeting(new Date().getHours())}
           </ThemedText>
         </ThemedView>
 
