@@ -1,0 +1,16 @@
+# Writes the install link on the pull request when the build has finished.
+name: TapBuild comment
+on:
+  workflow_run:
+    workflows: ["TapBuild"]
+    types: [completed]
+# This can write comments, so it must never check out or run code from a pull request.
+permissions:
+  actions: read
+  pull-requests: write
+jobs:
+  comment:
+    if: github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: usama7365/tapbuild/comment@v1
